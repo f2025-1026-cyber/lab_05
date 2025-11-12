@@ -1,0 +1,113 @@
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+void menu();
+int getNumber();
+int sumDigit(int n);
+int countdigit(int n);
+void ckeckEvenodd(int n);
+bool isprime(int n);
+
+int main()
+{
+    int chooise;
+    do
+    {
+        menu();
+        cout << "enter your chooise" << endl;
+        cin >> chooise;
+        if (chooise >= 1 && chooise < 4)
+        {
+           ;
+
+            switch (chooise)
+
+            {
+            case 1:
+                checkEvenodd(chooise);
+                break;
+
+            case 2:
+                cout << "   sum the digit" << sumDigit << endl;
+                break;
+
+            case 3:
+                cout << "  is prime number  " << isprime << endl;
+                break;
+            case 4:
+                if (isprime(chooise))
+                {
+                    cout << "the number is prime " << chooise << endl;
+                }
+
+                else
+                {
+                    cout << "is not the prime number" << chooise << endl;
+                }
+            }
+        }
+        else if (chooise != 5)
+        {
+
+            cout
+                << "invalid number try again" << endl;
+        }
+    } while (chooise != 5);
+    cout << "EXITING program:" << endl;
+    return 0;
+}
+
+
+int checkEvenodd(int n)
+{
+    int n;
+    if (n % 2 != 0)
+        cout << "is even number" << n << endl;
+    else
+        cout << "is odd number" << n << endl;
+}
+bool isprime(int n)
+{
+    if (n <= 1)
+        return false;
+    for (int i = 2; i <= n / 2; i++)
+    {
+        if (n % i == 0)
+            return false;
+    }
+    return true;
+}
+int countdigit(int n)
+{
+    int n;
+    cout << "enter the number" << endl;
+    cin >> n;
+    for (int i = n; i >= 0; i++)
+    {
+        n / 10;
+    }
+    return 0;
+}
+int sumDigit(int n)
+{
+    int sum = 0;
+    while (n > 0)
+    {
+        sum += n / 10;
+        n / 10;
+    }
+    return sum;
+}
+
+void menu()
+{
+    cout << "\n       Menu          \n"
+         << endl;
+    cout << "check digits even/odd" << endl;
+    cout << "sum of digits" << endl;
+    cout << "Check Prime" << endl;
+    cout << "count digit" << endl;
+    cout << "number analyzer" << endl;
+    cout << "EXIT" << endl;
+}
